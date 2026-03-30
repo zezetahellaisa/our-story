@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Only 💛</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to right,#fbc2eb,#a6c1ee);
+}
+
+.page {
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+
+.active { display:flex; }
+
+.box {
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  max-width:400px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+.btn {
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4da6;
+  color:white;
+  cursor:pointer;
+}
+
+.container {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.card {
+  background:white;
+  border-radius:15px;
+  width:250px;
+  overflow:hidden;
+}
+
+.card img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+}
+
+.card-content { padding:10px; }
+
+/* animasi hati */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  color: #ff4da6;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1;}
+  100% { transform: translateY(-100vh); opacity:0;}
+}
+</style>
+<style>
+/* modal zoom */
+.modal {
+  display:none;
+  position:fixed;
+  z-index:999;
+  padding-top:50px;
+  left:0; top:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+}
+
+.modal img {
+  margin:auto;
+  display:block;
+  max-width:90%;
+  max-height:80vh;
+  border-radius:10px;
+}
+
+.close {
+  position:absolute;
+  top:20px;
+  right:40px;
+  color:white;
+  font-size:30px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="page active" id="page0">
+<div class="box">
+<h2>For You Only 💌</h2>
+<input type="text" id="nama" placeholder="Nama kamu">
+<input type="date" id="ttl">
+<input type="password" id="password" placeholder="Password">
+<button class="btn" onclick="masuk()">Masuk</button>
+</div>
+</div>
+
+<!-- STORY -->
+<div class="page" id="page1">
+<div class="box">
+<h1 id="judulStory">Cerita Kita 💛</h1>
+
+<p>Hai👋 mas pacar.</p>
+<p>Kamu ingat ga pas awal kita kenal?.</p>
+<p>Pasti ingat dong, masa lupa.</p>
+<p>Awal kita ketemu di map IMF, jujur dulu aku pikir kamu cewe.</p>
+<p>Ingat ga pas awal muncak bareng di serenity?, dari sana kita sering main bareng.</p>
+<p>Terus kamu pertama kali ngajak ke mount gajelas disana kamu jadi admin, ternyata kamu ngajak kesana cuma buat manas"in mantan kamu, parah sih😑</p>
+<p>Waktu itu aku lagi suka"nya mancing di map fist it, aku ngajak kamu main trs kamu iyain tapi cm sebentar terus aku pamit tidur.</p>
+<p>Pokoknya kita dulu juga sering main berdua main map gunung,nyoba map temen kamu yang baru jadi.</p>
+<p>Aku ga begitu ingat gimana kita berdua bisa jadi asing, sampai aku ngechat kamu lagi di discord tanggal 1 maret ternyata kamu habis vacum roblox sama discord selama 2bulan.</p>
+<p>Sebenernya pas kamu bilang kamu lupa sama aku itu, aku ga terlalu mikirin karena wajar kamu lupa karena udah lama g contact an,habis itu kamu minta usn roblox ku trs dari sana kita add an lagi di roblox waktu itu aku mikir kalo kita gabakal sedekat dulu lagi.</p>
+<p>Tiba-tiba kamu ngechat diroblox ngajak main map gunung, kamu ingat ga beberapa hari after kita mabar itu aku ngechat kamu lagi diroblox,sebenarnya aku mau ngajak main map gunung tapi gajadi.</p>
+<p>Terus pas liat story tiktok kamu tiba" mau masuk rint, padahal posisinya lagi bosan"nya main roblox lagi gamau interaksi sama siapapun juga, eh km tiba" nyuruh dede buat ngechat aku di discord, jujur sih rasanya ga terlalu suka sama tindakan kamu itu tapi gapapa karena niat kamu baik.</p>
+<p>Padahal klo kita mau tetap jadi teman yang ga terlalu deket juga bisa, tapi aku ga terlalu ingat gmna ceritanya sampai kita sedekat itu lagi aku juga gatau,entah kamu atau aku yang mulai.</p>
+<p>Jujur seneng sih bisa kenal lagi sama kamu,bisa dekat lagi sama kamu tapi ga nyangka aja deketnya tuh sedekat ini sampai pacaran, kamu pernah bilang kenapa ga dari dulu aja kita pacaran, klo dulu kita pacaran mungkin rasanya ga mungkin karena waktu itu kita berdua sama" patah karena seseorang.</p>
+<p>Aku bahagia bisa kenal kamu lagi I LOVE YOU MAS PACAR (ANGGA) 🫶</p>
+<div style="margin-top:20px;">
+<button class="btn" onclick="backLogin()">← Kembali</button>
+<button class="btn" onclick="nextPage()">Next →</button>
+</div>
+</div>
+</div>
+
+<!-- MEMORIES -->
+<div class="page" id="page2">
+<h1>Our Moment 📸</h1>
+
+<div class="container">
+
+<div class="card">
+<img src="foto1.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto2.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto3.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto4.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto5.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card" onclick="openModal(this.src)">
+<img src="foto6.png">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto7.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto8.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto9.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto10.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto11.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto12.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto13.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto14.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto15.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto16.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto17.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto18.png" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+<div class="card">
+<img src="foto19.jpg" onclick="openModal(this.src)">
+<div class="card-content"><p>i love you❤️</p></div>
+</div>
+
+</div>
+
+<br>
+<button class="btn" onclick="backStory()">← Kembali ke Cerita</button>
+
+</div>
+
+<script>
+const PASSWORD = "280326";
+
+// login
+function masuk(){
+let nama = document.getElementById("nama").value;
+let ttl = document.getElementById("ttl").value;
+let pass = document.getElementById("password").value;
+
+if(!nama || !ttl || !pass){
+  alert("Isi semua dulu ya");
+  return;
+}
+
+if(pass !== PASSWORD){
+  alert("Password salah 😏");
+  return;
+}
+
+localStorage.setItem("nama", nama);
+
+document.getElementById("page0").classList.remove("active");
+document.getElementById("page1").classList.add("active");
+
+document.getElementById("judulStory").innerText = "Cerita " + nama + " 💛";
+
+generateHearts();
+}
+
+// pindah halaman
+function nextPage(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page2").classList.add("active");
+}
+
+// animasi hati
+function generateHearts(){
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.innerText = "💖";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{ heart.remove(); },5000);
+},500);
+}
+function backLogin(){
+document.getElementById("page1").classList.remove("active");
+document.getElementById("page0").classList.add("active");
+}
+
+function backStory(){
+document.getElementById("page2").classList.remove("active");
+document.getElementById("page1").classList.add("active");
+}
+function openModal(src){
+document.getElementById("myModal").style.display = "block";
+document.getElementById("modalImg").src = src;
+}
+
+function closeModal(){
+document.getElementById("myModal").style.display = "none";
+}
+</script>
+<div id="myModal" class="modal">
+<span class="close" onclick="closeModal()">×</span>
+<img id="modalImg">
+</div>
+</body>
+</html>
